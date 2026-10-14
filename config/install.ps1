@@ -65,6 +65,8 @@ else {
 #     myapp = @{
 #         Path = "C:\projects\myapp"
 #         RunCommands = @("npm start")
+#         StopCommands = @("docker compose down")
+#         MigrateCommands = @("dotnet ef database update")
 #     }
 # }
 '@ -Encoding UTF8

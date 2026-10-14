@@ -44,6 +44,32 @@ function Get-ProjectRunCommands {
     return @($commands)
 }
 
+function Get-ProjectStopCommands {
+    param([Parameter(Mandatory)][string]$ProjectName)
+
+    $commands = $global:Projects[$ProjectName].StopCommands
+    if ($null -eq $commands) {
+        return @()
+    }
+
+    if ($commands -is [string]) {
+        return @($commands)
+    }
+
+    return @($commands)
+}
+
+function Get-ProjectMigrateCommands {
+    param([Parameter(Mandatory)][string]$ProjectName)
+
+    $commands = $global:Projects[$ProjectName].MigrateCommands
+    if ($null -eq $commands) {
+        return @()
+    }
+
+    return @($commands)
+}
+
 function Test-ProjectAlias {
     param([Parameter(Mandatory)][string]$ProjectAlias)
 
