@@ -17,3 +17,7 @@ function unskip() {
     )
     git update-index --no-skip-worktree $File
 }
+
+function timesheets() {
+    Start-Process "https://employee.entelect.co.za/Timesheet"
+}
